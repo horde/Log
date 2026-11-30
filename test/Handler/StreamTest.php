@@ -43,7 +43,6 @@ class StreamTest extends TestCase
         $this->expectException('Horde_Log_Exception');
         $resource = xml_parser_create();
         new Horde_Log_Handler_Stream($resource);
-        xml_parser_free($resource);
     }
 
     public function testConstructorWithValidStream()

@@ -31,7 +31,7 @@ class Horde_Log_Filter_ExactLevel implements Horde_Log_Filter
      */
     public function __construct($level)
     {
-        if (!is_integer($level)) {
+        if (!is_int($level)) {
             throw new Horde_Log_Exception('Level must be an integer');
         }
 

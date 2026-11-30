@@ -48,7 +48,7 @@ abstract class Horde_Log_Handler_Base
      */
     public function addFilter($filter)
     {
-        $this->_filters[] = is_integer($filter)
+        $this->_filters[] = is_int($filter)
             ? new Horde_Log_Filter_Level($filter)
             : $filter;
     }

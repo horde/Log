@@ -45,7 +45,6 @@ class StreamHandlerTest extends TestCase
         $this->expectException(LogException::class);
         $resource = xml_parser_create();
         new StreamHandler($resource);
-        xml_parser_free($resource);
     }
 
     public function testConstructorWithValidStream()
