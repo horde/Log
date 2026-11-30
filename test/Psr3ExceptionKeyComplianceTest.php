@@ -123,7 +123,6 @@ class Psr3ExceptionKeyComplianceTest extends TestCase
 
         // Use reflection to call protected buildPayload
         $reflection = new ReflectionMethod($handler, 'buildPayload');
-        $reflection->setAccessible(true);
         $payload = $reflection->invoke($handler, $message);
 
         // Payload should contain message
@@ -157,7 +156,6 @@ class Psr3ExceptionKeyComplianceTest extends TestCase
         $message->formatMessage([]);
 
         $reflection = new ReflectionMethod($handler, 'buildPayload');
-        $reflection->setAccessible(true);
         $payload = $reflection->invoke($handler, $message);
 
         // Should contain message

@@ -35,7 +35,7 @@ provides:
   psr/log-implementation: 3.0.0
 dependencies:
   required:
-    php: ^8
+    php: ^8.2
     composer:
       psr/log: ^3
       horde/constraint: ^3

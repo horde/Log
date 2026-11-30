@@ -124,7 +124,6 @@ class HandlerExceptionBehaviorTest extends TestCase
         $message->formatMessage([]);
 
         $reflection = new ReflectionMethod($handler, 'buildPayload');
-        $reflection->setAccessible(true);
         $payload = $reflection->invoke($handler, $message);
 
         // Exception metadata extracted to journal fields

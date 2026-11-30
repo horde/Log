@@ -100,7 +100,6 @@ class BootstrapErrorLoggingTest extends TestCase
 
         // Use reflection to test buildPayload without needing a real socket
         $method = new ReflectionMethod($handler, 'buildPayload');
-        $method->setAccessible(true);
         $payload = $method->invoke($handler, $message);
 
         // Thin MESSAGE with the original log message
@@ -363,7 +362,6 @@ class BootstrapErrorLoggingTest extends TestCase
 
         // Verify same handler is reused via reflection
         $reflection = new ReflectionProperty($handler, 'syslogFallbackHandler');
-        $reflection->setAccessible(true);
         $fallbackHandler = $reflection->getValue($handler);
 
         $this->assertInstanceOf(SyslogHandler::class, $fallbackHandler);
@@ -436,11 +434,9 @@ class BootstrapErrorLoggingTest extends TestCase
 
         // Check the fallback handler's options via reflection
         $handlerReflection = new ReflectionProperty($handler, 'syslogFallbackHandler');
-        $handlerReflection->setAccessible(true);
         $fallback = $handlerReflection->getValue($handler);
 
         $optionsReflection = new ReflectionProperty(SyslogHandler::class, 'options');
-        $optionsReflection->setAccessible(true);
         $syslogOpts = $optionsReflection->getValue($fallback);
 
         $this->assertEquals('horde-bootstrap', $syslogOpts->ident);

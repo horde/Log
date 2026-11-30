@@ -45,7 +45,6 @@ class HandlerExceptionMetadataTest extends TestCase
         $message->formatMessage([]);
 
         $reflection = new ReflectionMethod($handler, 'buildPayload');
-        $reflection->setAccessible(true);
         $payload = $reflection->invoke($handler, $message);
 
         // Handler automatically extracts exception metadata
@@ -71,7 +70,6 @@ class HandlerExceptionMetadataTest extends TestCase
         $message->formatMessage([]);
 
         $reflection = new ReflectionMethod($handler, 'buildPayload');
-        $reflection->setAccessible(true);
         $payload = $reflection->invoke($handler, $message);
 
         // String exception is serialized as-is
@@ -105,7 +103,6 @@ class HandlerExceptionMetadataTest extends TestCase
         $message2->formatMessage([]);
 
         $reflection = new ReflectionMethod($handler, 'buildPayload');
-        $reflection->setAccessible(true);
 
         $payload1 = $reflection->invoke($handler, $message1);
         $payload2 = $reflection->invoke($handler, $message2);
@@ -136,7 +133,6 @@ class HandlerExceptionMetadataTest extends TestCase
         $message->formatMessage([]);
 
         $reflection = new ReflectionMethod($handler, 'buildPayload');
-        $reflection->setAccessible(true);
         $payload = $reflection->invoke($handler, $message);
 
         // All exception metadata present
@@ -177,7 +173,6 @@ class HandlerExceptionMetadataTest extends TestCase
         $message->formatMessage([]);
 
         $reflection = new ReflectionMethod($handler, 'buildPayload');
-        $reflection->setAccessible(true);
         $payload = $reflection->invoke($handler, $message);
 
         // Should NOT contain object serialization
